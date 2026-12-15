@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+Cached Theme.pak
+*.pak
+*.bak
+*.log
+node_modules/

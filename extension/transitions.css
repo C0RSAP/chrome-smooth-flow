@@ -1,0 +1,31 @@
+/* Minimalist dark graphite scrollbar */
+html.csf-clean-scrollbar ::-webkit-scrollbar,
+html.csf-clean-scrollbar::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html.csf-clean-scrollbar ::-webkit-scrollbar-track,
+html.csf-clean-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.csf-clean-scrollbar ::-webkit-scrollbar-thumb,
+html.csf-clean-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 160, 168, 0.3);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.2s ease;
+}
+
+html.csf-clean-scrollbar ::-webkit-scrollbar-thumb:hover,
+html.csf-clean-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 160, 168, 0.62);
+}
+
+/* Soft translucent graphite text selection */
+html.csf-soft-selection ::selection {
+  background: rgba(148, 154, 168, 0.34) !important;
+  color: inherit !important;
+}

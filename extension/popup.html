@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chrome Smooth Flow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 14.5C7.2 8.2 11.8 17.5 20 9.5" />
+            </svg>
+          </div>
+          <div>
+            <h1>Smooth Flow</h1>
+            <p class="subtitle">Плавность и комфорт Chrome</p>
+          </div>
+        </div>
+        <span class="badge">v2.2</span>
+      </header>
+
+      <section class="panel stack">
+        <label class="row">
+          <div class="meta">
+            <div class="label">Плавная прокрутка</div>
+            <div class="hint">Инерционный скролл колесом</div>
+          </div>
+          <input type="checkbox" id="smoothScroll" class="switch" />
+        </label>
+
+        <div class="preset-block" id="presetBlock">
+          <div class="preset-title">Характер прокрутки</div>
+          <div class="segmented" role="radiogroup" aria-label="Пресет плавности">
+            <button type="button" class="seg-btn" data-preset="fast">Быстрый</button>
+            <button type="button" class="seg-btn" data-preset="mac">Как на Mac</button>
+            <button type="button" class="seg-btn" data-preset="ultra">Ультра</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <label class="row">
+          <div class="meta">
+            <div class="label">Скролл с клавиатуры</div>
+            <div class="hint">Плавные Пробел, PageUp/Down, Home/End</div>
+          </div>
+          <input type="checkbox" id="keyboardScroll" class="switch" />
+        </label>
+      </section>
+
+      <section class="panel stack">
+        <label class="row">
+          <div class="meta">
+            <div class="label">Кнопка «Наверх»</div>
+            <div class="hint">Стеклянная кнопка на длинных страницах</div>
+          </div>
+          <input type="checkbox" id="backToTop" class="switch" />
+        </label>
+
+        <div class="divider"></div>
+
+        <label class="row">
+          <div class="meta">
+            <div class="label">Тонкий скроллбар</div>
+            <div class="hint">Полупрозрачная полоса прокрутки</div>
+          </div>
+          <input type="checkbox" id="cleanScrollbar" class="switch" />
+        </label>
+
+        <div class="divider"></div>
+
+        <label class="row">
+          <div class="meta">
+            <div class="label">Мягкое выделение текста</div>
+            <div class="hint">Спокойный акцент вместо ярко-синего</div>
+          </div>
+          <input type="checkbox" id="softSelection" class="switch" />
+        </label>
+      </section>
+
+      <footer class="footer" id="statusText">Изменения применяются сразу</footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

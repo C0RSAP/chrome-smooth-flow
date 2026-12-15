@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru" data-mood="graphite">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новая вкладка</title>
+    <link rel="icon" type="image/svg+xml" href="icons/newtab-icon.svg" />
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <!-- Live Airy Mesh Gradient Backdrop -->
+    <div class="backdrop" id="backdrop" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <div class="custom-wall" id="customWall"></div>
+      <div class="wall-dim" id="wallDim"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="stage">
+      <section class="hero">
+        <div class="greeting" id="greeting">Доброй ночи</div>
+        <div class="clock" id="clock">00:00</div>
+        <div class="date" id="date">—</div>
+      </section>
+
+      <form class="search-bar" id="searchForm" autocomplete="off">
+        <div class="engine-picker" id="enginePicker">
+          <button
+            type="button"
+            class="engine-btn"
+            id="engineBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            title="Выбрать поисковик"
+          >
+            <span class="engine-svg" id="engineIcon"></span>
+            <span class="engine-name" id="engineName">Google</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="engine-menu" id="engineMenu" role="listbox"></div>
+        </div>
+
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Поиск или адрес сайта…"
+          autofocus
+        />
+
+        <button type="button" class="ai-mode-btn" id="aiModeBtn" title="Открыть Google Режим ИИ (или Shift+Enter)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6-5.6-1.9 5.6-1.9L12 2.5z" />
+            <path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z" />
+          </svg>
+          <span>Режим ИИ</span>
+        </button>
+
+        <button type="submit" class="search-go" aria-label="Искать">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Minimal Centered Weather Pill (Yandex Weather) -->
+      <a class="weather-chip hidden" id="weatherPill" href="https://yandex.ru/pogoda" title="Открыть Яндекс Погоду">
+        <span class="weather-icon" id="weatherIcon" aria-hidden="true"></span>
+        <span class="weather-temp" id="weatherTemp">—</span>
+        <span class="weather-dot">·</span>
+        <span class="weather-cond" id="weatherCond"></span>
+        <span class="weather-dot">·</span>
+        <span class="weather-city" id="weatherCity">Загрузка…</span>
+      </a>
+    </main>
+
+    <!-- Bottom-right frosted settings trigger -->
+    <button type="button" class="fab-settings" id="settingsBtn" title="Оформление новой вкладки" aria-label="Настройки">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
+
+    <!-- Frosted Settings Drawer -->
+    <aside class="drawer" id="settingsDrawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>Атмосфера</h2>
+        <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">Живой фон</div>
+        <div class="mood-grid">
+          <button type="button" class="mood-card" data-mood="graphite">
+            <span class="mood-preview preview-graphite"></span>
+            <span>Графит</span>
+          </button>
+          <button type="button" class="mood-card" data-mood="aurora">
+            <span class="mood-preview preview-aurora"></span>
+            <span>Аврора</span>
+          </button>
+          <button type="button" class="mood-card" data-mood="air">
+            <span class="mood-preview preview-air"></span>
+            <span>Туман</span>
+          </button>
+          <button type="button" class="mood-card" data-mood="northern">
+            <span class="mood-preview preview-northern"></span>
+            <span>Сияние</span>
+          </button>
+          <button type="button" class="mood-card" data-mood="silk">
+            <span class="mood-preview preview-silk"></span>
+            <span>Шёлк</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">Свои обои</div>
+        <div class="wall-actions">
+          <label class="glass-btn upload-btn">
+            Выбрать фото
+            <input type="file" id="wallInput" accept="image/*" hidden />
+          </label>
+          <button type="button" class="glass-btn ghost" id="clearWallBtn">Сбросить</button>
+        </div>
+        <div class="slider-row" id="wallControls">
+          <span>Размытие</span>
+          <input type="range" id="wallBlur" min="0" max="28" value="6" />
+        </div>
+      </div>
+
+      <div class="drawer-section toggles-list">
+        <label class="drawer-row">
+          <span>Погода (Яндекс)</span>
+          <input type="checkbox" id="optWeather" class="switch" />
+        </label>
+        <form class="city-form" id="weatherCityForm">
+          <input
+            type="text"
+            id="optWeatherCity"
+            class="city-input"
+            placeholder="Авто по IP или свой город…"
+            autocomplete="off"
+          />
+          <button type="submit" class="city-save-btn">Ок</button>
+        </form>
+        <div class="city-hint" id="weatherCityHint">Оставь пустым для автоопределения</div>
+
+        <label class="drawer-row">
+          <span>Живая анимация фона</span>
+          <input type="checkbox" id="optAnimateBg" class="switch" />
+        </label>
+        <label class="drawer-row">
+          <span>Показывать секунды</span>
+          <input type="checkbox" id="optSeconds" class="switch" />
+        </label>
+        <label class="drawer-row">
+          <span>Приветствие</span>
+          <input type="checkbox" id="optGreeting" class="switch" />
+        </label>
+      </div>
+    </aside>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>
