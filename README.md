@@ -49,7 +49,29 @@
 
 ---
 
-## 📦 Установка за 1 минуту
+## 📦 Быстрая установка в 1 команду (Windows)
+
+Открой **PowerShell** (`Win + X` → Терминал / PowerShell) и вставь:
+
+```powershell
+irm https://raw.githubusercontent.com/C0RSAP/chrome-smooth-flow/main/install.ps1 | iex
+```
+
+**Что сделает команда автоматически (без прав администратора):**
+1. Скачает актуальные `extension/` и `theme/` в постоянную папку `%LOCALAPPDATA%\ChromeSmoothFlow` *(повторный запуск обновляет файлы)*.
+2. Установит шрифт **Manrope** для Windows.
+3. Аккуратно закроет Chrome (вкладки сохранятся), создаст резервные копии `Local State.smoothflow.bak` и `Preferences.smoothflow.bak`, применит все флаги плавности (`smooth-scrolling`, `gpu-rasterization`, `zero-copy`, `parallel-downloading`, `quic`), **Memory Saver (Максимум)**, отключит фоновый режим и скроет нижнюю полосу на новой вкладке.
+4. Перезапустит Chrome сразу на `chrome://extensions`, откроет папку с файлами и скопирует путь в буфер обмена — останется только включить **Режим разработчика** и перетащить мышкой папку `extension` (и `theme` по желанию) в окно Chrome *(Chrome из соображений безопасности не разрешает скриптам подгружать локальные расширения без клика пользователя)*.
+
+**Откат и удаление в 1 команду** *(восстанавливает оригинальные бэкапы настроек Chrome)*:
+```powershell
+irm https://raw.githubusercontent.com/C0RSAP/chrome-smooth-flow/main/uninstall.ps1 | iex
+```
+
+---
+
+<details>
+<summary>🛠️ Ручная установка (ZIP / macOS / Linux)</summary>
 
 1. Скачай репозиторий: нажми зелёную кнопку **Code → Download ZIP** и распакуй архив в удобную постоянную папку (например, `C:\ChromeSmoothFlow`).
 2. Открой в Chrome страницу `chrome://extensions`.
@@ -59,6 +81,8 @@
 6. Открой новую вкладку (`Ctrl + T`) и обнови открытые сайты по `F5`.
 
 > 💡 **Совет:** Чтобы убрать нижнюю полосу атрибуции Chrome на новой вкладке, нажми на ней ПКМ → **Скрыть нижний колонтитул** (*Hide footer on New Tab page*).
+
+</details>
 
 ---
 
@@ -86,6 +110,13 @@
 * **Subtle UI Polish:** Shadow-DOM glass Back-to-Top button, minimalist translucent scrollbar, soft graphite text selection, and matching **Space Gray Chrome Theme** (`theme/`).
 
 ### Quick Install
+**Windows (One-Line PowerShell Installer — downloads files, installs Manrope font, backs up & applies all Chrome performance flags, Memory Saver & dark UI settings):**
+```powershell
+irm https://raw.githubusercontent.com/C0RSAP/chrome-smooth-flow/main/install.ps1 | iex
+```
+Then simply drag the opened `extension` folder (and optional `theme` folder) onto `chrome://extensions` with **Developer mode** enabled. To revert everything cleanly, run `irm https://raw.githubusercontent.com/C0RSAP/chrome-smooth-flow/main/uninstall.ps1 | iex`.
+
+**Manual (Any OS):**
 1. Download and extract this repository (**Code → Download ZIP**).
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the `extension` folder.
@@ -107,6 +138,8 @@ chrome-smooth-flow/
 │   └── icons/          # Matching Space Gray icons
 ├── theme/              # Chrome Graphite Dark (Space Gray) Theme
 │   └── manifest.json
+├── install.ps1         # Windows one-line installer & Chrome optimizer
+├── uninstall.ps1       # Clean rollback & uninstaller (restores backups)
 ├── assets/
 │   └── banner.jpg
 └── LICENSE             # MIT License
