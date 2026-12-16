@@ -380,6 +380,9 @@
     runGlide(root, pos, 7.5);
   }
 
+  const IS_EDGE = /\bEdg\//i.test(navigator.userAgent || "");
+  const BROWSER_STEP_SCALE = IS_EDGE ? 0.94 : 1;
+
   function startOrUpdateWheelAnimation(target, deltaPx) {
     const preset = PRESETS[settings.preset] || PRESETS.mac;
     const nowTs = performance.now();
@@ -394,7 +397,7 @@
     const existing = activeAnimations.get(target);
     const basePos = existing ? existing.target : getScrollTop(target);
 
-    const scaled = deltaPx * preset.stepMultiplier * streakBoost;
+    const scaled = deltaPx * preset.stepMultiplier * BROWSER_STEP_SCALE * streakBoost;
     const clampedStep = Math.max(-preset.maxStep, Math.min(preset.maxStep, scaled));
     runGlide(target, basePos + clampedStep, preset.damping);
   }

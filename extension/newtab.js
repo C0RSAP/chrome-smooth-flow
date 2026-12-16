@@ -102,9 +102,11 @@ function describeYandexWeather(iconCode = "", isNight = false) {
   return { label: "Пасмурно", svg: WEATHER_SVGS.cloud };
 }
 
+const IS_YANDEX_BROWSER = /YaBrowser/i.test(navigator.userAgent || "");
+
 const DEFAULT_NT = {
   ntMood: "graphite",
-  ntEngine: "google",
+  ntEngine: IS_YANDEX_BROWSER ? "yandex" : "google",
   ntShowWeather: true,
   ntWeatherCity: "",
   ntAnimateBg: true,

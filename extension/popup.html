@@ -17,10 +17,10 @@
           </div>
           <div>
             <h1>Smooth Flow</h1>
-            <p class="subtitle">Плавность и комфорт Chrome</p>
+            <p class="subtitle" id="browserSubtitle">Плавность и комфорт Chrome</p>
           </div>
         </div>
-        <span class="badge">v2.2</span>
+        <span class="badge">v2.3</span>
       </header>
 
       <section class="panel stack">
@@ -80,6 +80,19 @@
           </div>
           <input type="checkbox" id="softSelection" class="switch" />
         </label>
+      </section>
+
+      <section class="panel stack" id="yandexPanel" hidden>
+        <label class="row">
+          <div class="meta">
+            <div class="label">Заменять Табло Яндекса</div>
+            <div class="hint">Открывать стеклянную новую вкладку</div>
+          </div>
+          <input type="checkbox" id="yandexReplaceNewTab" class="switch" />
+        </label>
+        <button type="button" class="action-btn" id="openNewTabBtn">
+          Открыть стеклянную вкладку ↗
+        </button>
       </section>
 
       <footer class="footer" id="statusText">Изменения применяются сразу</footer>

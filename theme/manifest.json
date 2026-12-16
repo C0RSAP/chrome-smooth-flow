@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Chrome Graphite Dark",
-  "version": "1.6.0",
-  "description": "Мягкая графитовая тема Chrome в стиле Space Gray с чётким контрастом адресной строки.",
+  "name": "Smooth Flow — Space Gray",
+  "version": "1.7.0",
+  "description": "Мягкая графитовая тема Space Gray с чётким контрастом адресной строки для Google Chrome и Microsoft Edge.",
   "theme": {
     "colors": {
       "frame": [27, 28, 32],

@@ -1,19 +1,30 @@
 {
   "manifest_version": 3,
   "name": "Chrome Smooth Flow",
-  "version": "2.2.0",
-  "description": "Шелковистый инерционный скролл, стеклянная новая вкладка с Яндекс Погодой, тонкий скроллбар и кнопка «Наверх».",
-  "permissions": ["storage"],
+  "version": "2.3.0",
+  "description": "Шелковистый инерционный скролл, стеклянная новая вкладка с Яндекс Погодой, тонкий скроллбар и кнопка «Наверх» для Chrome, Edge и Яндекс Браузера.",
+  "permissions": ["storage", "tabs"],
   "host_permissions": [
     "https://export.yandex.ru/*",
     "https://yandex.ru/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
+  "commands": {
+    "open-newtab": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Открыть стеклянную новую вкладку Smooth Flow"
+    }
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Chrome Smooth Flow",
+    "default_title": "Smooth Flow",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
